@@ -1,0 +1,70 @@
+/* VOICE work — 공부용 기술 해설서, 차분하고 촘촘하게
+   IDEA 약 상자 라벨처럼 칸이 나뉜 설비 도면집: 장마다 한 장의 도면 + 옆에 짧은 설명
+   PICTURE 첫 화면은 보드 전체 프로세스·통로 구성도
+   COLOUR 흰 바탕, 에메랄드 #00a86b(플랫폼), 연분홍 #ffd6e0(워커·기능), 검정 글자
+   TYPE Schibsted Grotesk 800 + Noto Sans KR
+   LAYOUT 위: 제목·결론 / 구성도 전체 폭, 아래: 장마다 그림+표, 휴대폰은 한 줄로 쌓기 */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#06140e);--ink:light-dark(#0d1210,#e6efe9);--mute:light-dark(#4a5550,#9fb0a7);--line:light-dark(#d5dcd8,#23372d);--em:light-dark(#00a86b,#2fd394);--emd:light-dark(#00754a,#6ce3b2);--pk:light-dark(#ffd6e0,#4a2430);--pkd:light-dark(#b0405e,#ff9fb6);--card:light-dark(#f4f8f6,#0c1f16)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Noto Sans KR","Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+h1,h2,h3{font-family:"Schibsted Grotesk","Noto Sans KR",sans-serif;line-height:1.15;letter-spacing:-.02em;text-wrap:balance;margin:0 0 .5em}
+h1{font-size:clamp(32px,5vw,50px);font-weight:800}
+h2{font-size:clamp(24px,3vw,32px);font-weight:800;margin-top:.2em}
+h3{font-size:19px;font-weight:600;margin-top:1.4em}
+p{margin:.5em 0;max-width:72ch}
+.lead{font-size:18px;max-width:68ch}
+.top{border-bottom:6px solid var(--em)}
+.note{color:var(--mute);font-size:14px}
+code{font-family:ui-monospace,Consolas,monospace;font-size:.88em;background:var(--card);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+nav.scroll{display:flex;gap:6px;overflow-x:auto;padding:10px max(5vw,16px);border-bottom:1px solid var(--line);background:var(--bg)}
+nav.scroll a{flex:none;color:var(--ink);text-decoration:none;font-size:14px;padding:8px 12px;border-radius:999px;border:1px solid var(--line)}
+nav.scroll a:hover,nav.scroll a:focus-visible{border-color:var(--em);outline:none}
+@media(min-width:900px){nav.scroll{position:sticky;top:0;z-index:5}}
+figure{margin:18px 0}
+.diag{overflow-x:auto;border:1px solid var(--line);border-radius:10px;padding:12px;background:var(--bg)}
+.diag svg{display:block;width:100%;min-width:640px;height:auto;color:var(--ink)}
+figcaption{font-size:14px;color:var(--mute);margin-top:8px;max-width:80ch}
+.grid2{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;align-items:start}
+@media(max-width:860px){.grid2{grid-template-columns:minmax(0,1fr)}}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px;margin:10px 0}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;background:var(--card)}
+td:first-child{white-space:nowrap;font-weight:600}
+.pl{color:var(--emd)}.fn{color:var(--pkd)}
+.chain{list-style:none;padding:0;margin:12px 0;counter-reset:s}
+.chain li{position:relative;padding:10px 12px 10px 48px;border-left:3px solid var(--em);margin-left:14px}
+.chain li::before{counter-increment:s;content:counter(s);position:absolute;left:-15px;top:10px;width:28px;height:28px;border-radius:50%;background:var(--em);color:#fff;font-weight:800;font-size:14px;display:grid;place-items:center}
+.chain li b{display:block}
+.chain .bd{display:inline-block;font-size:13px;color:var(--emd);border:1px solid var(--em);border-radius:999px;padding:0 8px;margin-top:4px}
+.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:stretch;margin:12px 0}
+.flow div{flex:1 1 150px;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px 12px;font-size:14px}
+.flow div b{display:block;font-size:15px}
+.flow div.pkb{background:var(--pk);border-color:transparent}
+.std td:first-child{font-family:"Schibsted Grotesk",sans-serif}
+.kbd{display:inline-block;background:var(--pk);border-radius:6px;padding:0 6px;font-weight:600}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em;white-space:normal}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;color:var(--mute);font-weight:400}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:no-preference){.tok{animation:mv 6s linear infinite}@keyframes mv{0%{offset-distance:0%}100%{offset-distance:100%}}}
+/* 강의 묶음 추가 */
+.crumb{font-size:14px;margin:0 0 10px}.crumb a{color:var(--emd)}
+.box-h{display:flex;gap:10px;align-items:baseline}
+.tag{display:inline-block;font-size:12px;font-weight:600;border-radius:999px;padding:1px 9px;background:var(--card);border:1px solid var(--line);color:var(--mute)}
+.tag.pl{border-color:var(--em);color:var(--emd)}.tag.fn{border-color:var(--pkd);color:var(--pkd)}
+.one{font-size:17px;border-left:4px solid var(--em);padding:6px 12px;background:var(--card);border-radius:0 8px 8px 0;max-width:80ch}
+details{border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:10px 0;background:var(--card)}
+details summary{cursor:pointer;font-weight:600}
+details[open] summary{margin-bottom:6px}
+.qa dt{font-weight:600;margin-top:14px}.qa dd{margin:4px 0 0 0;padding-left:14px;border-left:3px solid var(--pk)}
+.pager{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.pager a{color:var(--emd);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:8px 14px}
+.lessons{list-style:none;padding:0;margin:12px 0;display:grid;gap:10px}
+.lessons li{display:grid;grid-template-columns:3em minmax(0,1fr) auto;gap:12px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.lessons .n{font-family:"Schibsted Grotesk",sans-serif;font-weight:800;font-size:22px;color:var(--emd)}
+.lessons a{color:var(--ink);font-weight:600}
+.lessons .st{font-size:13px;border-radius:999px;padding:2px 10px;background:var(--card);color:var(--mute);white-space:nowrap}
+.lessons .st.done{background:var(--em);color:#fff}
+pre{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px;overflow-x:auto;font-size:13px;line-height:1.5}

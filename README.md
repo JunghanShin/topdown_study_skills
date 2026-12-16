@@ -1,6 +1,10 @@
-# claude-skills
+# topdown_study_skills
 
-개인 Claude Code 스킬 모음. PC마다 `%USERPROFILE%\.claude\skills`에 clone해서 쓴다.
+개인 Claude Code 스킬 모음. PC마다 `%USERPROFILE%\.claude\skills`에 clone해서 쓴다:
+
+```powershell
+git clone https://github.com/JunghanShin/topdown_study_skills.git "$HOME\.claude\skills"
+```
 
 | 스킬 | 쓰는 법 |
 |---|---|
